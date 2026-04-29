@@ -1,0 +1,65 @@
+// Question 1:
+// Part 1
+// your answer here (keep your answer commented)
+// Number -> Curve
+
+// Part 2
+function vertical_line(pt, length) {
+    // your answer here
+    const x = x_of(pt);
+    const y = y_of(pt);
+    return t => make_point(x, y + length * t); 
+}
+
+// const vertical_lines = t => make_point(0.5,  0.6 + 1 * t);
+// draw_connected(100)(vertical_lines);
+
+// Part 3
+// your answer here (keep your answer commented)
+// (Point, number) -> curve
+
+// Part 4
+// your answer here
+draw_connected(200)(
+    vertical_line(make_point(0.5, 0.25), 0.5)
+);
+
+// Question 2:
+function three_quarters(pt) {
+    // your answer here
+    const x = x_of(pt);
+    const y = y_of(pt);
+    return t => make_point(
+        x + math_cos((3 / 2) * math_PI * t),
+        y + math_sin((3 / 2) * math_PI * t)
+    );
+}
+
+// Test
+draw_connected_full_view_proportional(200)(three_quarters(make_point(0.5, 0.25)));
+// draw_connected_full_view_proportional(200)(unit_circle); // Making full circle
+
+// 3/4 -> 270 Degree -> 3/2 MathPi
+
+// Question 3
+function s_generator(pt) {
+    // your answer here
+    const x = x_of(pt);
+    const y = y_of(pt);
+
+    return t => {
+        if (t < 0.5) {
+            const tt = 2 * t;
+            const angle = math_PI - (3 / 2) * math_PI * tt;
+            return make_point(x + math_cos(angle),y - (1 + math_sin(angle)));
+        } else {
+            const tt = 2 * (t - 0.5);
+            const angle = math_PI / 2 + (3 / 2) * math_PI * tt;
+            return make_point(x + math_cos(angle),y - (-1 + math_sin(angle)));
+        }
+    };
+}
+
+// Test
+draw_connected_full_view_proportional(200)(s_generator(make_point(0.5, 0.25)));
+

@@ -1,0 +1,201 @@
+// DO NOT MODIFY the following import directive/statement.
+import { alpha_of, blue_of, compose_filter, copy_image, get_video_time, 
+    green_of, image_height, image_width, install_filter, keep_aspect_ratio, 
+    pause_at, red_of, reset_filter, set_dimensions, set_fps, set_loop_count, 
+    set_rgba, set_volume, start, use_image_url, use_local_file, 
+    use_video_url } from "pix_n_flix";
+
+// DO NOT ADD any import directive/statement.
+
+// TASK 0
+
+const WIDTH = 400;
+const HEIGHT = 300;
+const FPS = 15;
+
+function negative(src, dst) {
+    const width = image_width();
+    const height = image_height();
+
+    for (let y = 0; y < height; y = y + 1) {
+        for (let x = 0; x < width; x = x + 1) {
+            dst[y][x][0] = 255 - src[y][x][0]; // invert red intensity
+            dst[y][x][1] = 255 - src[y][x][1]; // invert green intensity
+            dst[y][x][2] = 255 - src[y][x][2]; // invert blue intensity
+            dst[y][x][3] = 255;                // always 255
+        }
+    }
+}
+
+install_filter(negative);
+set_dimensions(WIDTH, HEIGHT);
+keep_aspect_ratio(true);
+set_fps(FPS);
+start();
+
+// TASK 1
+
+const WIDTH = 400;
+const HEIGHT = 300;
+const FPS = 10;
+
+function greyscale(src, dst) {
+    const width = image_width();
+    const height = image_height();
+
+    // *** Your answer here. ***
+    for (let y = 0; y < height; y = y + 1) {
+        for (let x = 0; x < width; x = x + 1) {
+            const r = src[y][x][0];
+            const g = src[y][x][1];
+            const b = src[y][x][2];
+            const grey = (r + g + b) / 3;
+            dst[y][x][0] = grey;
+            dst[y][x][1] = grey;
+            dst[y][x][2] = grey;
+            dst[y][x][3] = 255;
+        }
+    }
+
+}
+
+install_filter(greyscale);
+set_dimensions(WIDTH, HEIGHT);
+keep_aspect_ratio(true);
+set_fps(FPS);
+start();
+
+// TASK 2
+
+const WIDTH = 400;
+const HEIGHT = 300;
+const FPS = 10;
+
+function box_blur(box_width) {
+    return (src, dst) => {
+        const width = image_width();
+        const height = image_height();
+        const half = math_floor(box_width / 2);
+
+        // *** Your answer here. ***
+        for (let y = 0; y < height; y = y + 1) {
+            for (let x = 0; x < width; x = x + 1) {
+
+                let sum_r = 0;
+                let sum_g = 0;
+                let sum_b = 0;
+                let count = 0;
+
+                for (let dy=-half; dy<=half; dy = dy + 1) {
+                    for (let dx = -half; dx <=half; dx = dx + 1) {
+                        const ny = y + dy;
+                        const nx = x + dx;
+                        if (ny >= 0 && ny < height &&nx >= 0 && nx < width) {
+                            sum_r = sum_r + src[ny][nx][0];
+                            sum_g = sum_g + src[ny][nx][1];
+                            sum_b = sum_b + src[ny][nx][2];
+                            count = count + 1;
+                        }
+                    }
+                }
+                dst[y][x][0] = sum_r / count;
+                dst[y][x][1] = sum_g / count;
+                dst[y][x][2] = sum_b / count;
+                dst[y][x][3] = 255;
+            }
+        }
+
+    };
+}
+
+install_filter(box_blur(7));
+set_dimensions(WIDTH, HEIGHT);
+keep_aspect_ratio(true);
+set_fps(FPS);
+start();
+
+// TASK 3
+
+const WIDTH = 400;
+const HEIGHT = 300;
+const FPS = 10;
+
+
+// *** Copy your box_blur function for Task 2 here. ***
+function box_blur(box_width) {
+    return (src, dst) => {
+        const width = image_width();
+        const height = image_height();
+        const half = math_floor(box_width / 2);
+
+        // *** Your answer here. ***
+        for (let y = 0; y < height; y = y + 1) {
+            for (let x = 0; x < width; x = x + 1) {
+
+                let sum_r = 0;
+                let sum_g = 0;
+                let sum_b = 0;
+                let count = 0;
+
+                for (let dy=-half; dy<=half; dy = dy + 1) {
+                    for (let dx = -half; dx <=half; dx = dx + 1) {
+                        const ny = y + dy;
+                        const nx = x + dx;
+                        if (ny >= 0 && ny < height &&nx >= 0 && nx < width) {
+                            sum_r = sum_r + src[ny][nx][0];
+                            sum_g = sum_g + src[ny][nx][1];
+                            sum_b = sum_b + src[ny][nx][2];
+                            count = count + 1;
+                        }
+                    }
+                }
+                dst[y][x][0] = sum_r / count;
+                dst[y][x][1] = sum_g / count;
+                dst[y][x][2] = sum_b / count;
+                dst[y][x][3] = 255;
+            }
+        }
+
+    };
+}
+
+
+function sharpen(box_width, amount) {
+
+    // *** Your answer here. ***
+        return (src, dst) => {
+        const width = image_width();
+        const height = image_height();
+        const blurred_temp = copy_image(src);
+        const blur_filter = box_blur(box_width);
+        blur_filter(src, blurred_temp);
+
+        for (let y = 0; y < height; y = y + 1) {
+            for (let x = 0; x < width; x = x + 1) {
+                const r = src[y][x][0];
+                const g = src[y][x][1];
+                const b = src[y][x][2];
+                const br = blurred_temp[y][x][0];
+                const bg = blurred_temp[y][x][1];
+                const bb = blurred_temp[y][x][2];
+                let new_r = r + (r - br) * amount;
+                let new_g = g + (g - bg) * amount;
+                let new_b = b + (b - bb) * amount;
+                new_r = math_max(0, math_min(255, new_r));
+                new_g = math_max(0, math_min(255, new_g));
+                new_b = math_max(0, math_min(255, new_b));
+                dst[y][x][0] = new_r;
+                dst[y][x][1] = new_g;
+                dst[y][x][2] = new_b;
+                dst[y][x][3] = 255;
+            }
+        }
+    };
+
+}
+
+install_filter(sharpen(7, 3.0));
+set_dimensions(WIDTH, HEIGHT);
+keep_aspect_ratio(true);
+set_fps(FPS);
+start();

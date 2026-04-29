@@ -1,0 +1,296 @@
+// TASK 1
+
+// Make a rover object.
+// - init_loc: a pair [x, y] that contains the (x, y) coordinates of
+//             the rover's initial location; x and y must be integers.
+// - init_dir: rover's initial direction; must be the string
+//             "N", "E", "S", or "W".
+
+function make_rover(init_loc, init_dir) {
+
+    // Define variables to represent the state of the rover.
+
+    // *** Your answer here. ***
+    let x = head(init_loc);
+    let y = tail(init_loc);
+    let dir = init_dir;
+    let total_distance = 0;
+
+
+    // Move rover forward by dist in the current direction:
+    // - update rover's location.
+    // - update total distance travelled.
+    function move_forward(dist) {
+
+        // *** Your answer here. ***
+         if (dir === "N") {
+            y = y + dist;
+        } else if (dir === "E") {
+            x = x + dist;
+        } else if (dir === "S") {
+            y = y - dist;
+        } else if (dir === "W") {
+            x = x - dist;
+        }
+
+        total_distance = total_distance + dist;
+
+    }
+
+    // Turn rover 90 degrees right:
+    // - update rover's direction.
+    function quarter_turn_right() {
+
+        // *** Your answer here. ***
+        if (dir === "N") {
+            dir = "E";
+        } else if (dir === "E") {
+            dir = "S";
+        } else if (dir === "S") {
+            dir = "W";
+        } else if (dir === "W") {
+            dir = "N";
+        }
+    }
+
+    // Return rover's current (x, y) coordinates in a pair.
+    function get_location() {
+
+        // *** Your answer here. ***
+        return pair(x, y);
+    }
+
+    // Return rover's current direction (as "N", "E", "S", or "W").
+    function get_direction() {
+
+        // *** Your answer here. ***
+        return dir;
+
+    }
+
+    // Return total distance travelled by rover.
+    function get_total_distance() {
+
+        // *** Your answer here. ***
+        return total_distance;
+
+    }
+
+    function dispatch(m) {
+        if (m === "move_forward") {
+            return move_forward;
+        } else if (m === "quarter_turn_right") {
+            return quarter_turn_right;
+        } else if (m === "get_location") {
+            return get_location;
+        } else if (m === "get_direction") {
+            return get_direction;
+        } else if (m === "get_total_distance") {
+            return get_total_distance;
+        } else {
+            error(m, "Unknown operation");
+        }
+    }
+
+    // Check that input initial direction is valid.
+    if (init_dir === "N" || init_dir === "E" ||
+        init_dir === "S" || init_dir === "W") {
+        // nothing
+    } else {
+        error(init_dir, "Unknown initial direction");
+    }
+
+    return dispatch;
+}
+
+// TEST:
+
+const my_rover = make_rover(pair(3, 4), "S");
+display(my_rover("get_location")()); // should be [3, 4]
+display(my_rover("get_direction")()); // should be "S"
+display(my_rover("get_total_distance")()); // should be 0
+my_rover("quarter_turn_right")();
+my_rover("quarter_turn_right")();
+my_rover("quarter_turn_right")();
+my_rover("move_forward")(7);
+my_rover("quarter_turn_right")();
+my_rover("move_forward")(4);
+display(my_rover("get_location")()); // should be [10, 0]
+display(my_rover("get_direction")()); // should be "S"
+display(my_rover("get_total_distance")()); // should be 11
+
+
+
+// TASK 2
+
+// Copy-and-paste your make_rover function for Task 1 here.
+function make_rover(init_loc, init_dir) {
+
+    // Define variables to represent the state of the rover.
+
+    // *** Your answer here. ***
+    let x = head(init_loc);
+    let y = tail(init_loc);
+    let dir = init_dir;
+    let total_distance = 0;
+
+
+    // Move rover forward by dist in the current direction:
+    // - update rover's location.
+    // - update total distance travelled.
+    function move_forward(dist) {
+
+        // *** Your answer here. ***
+         if (dir === "N") {
+            y = y + dist;
+        } else if (dir === "E") {
+            x = x + dist;
+        } else if (dir === "S") {
+            y = y - dist;
+        } else if (dir === "W") {
+            x = x - dist;
+        }
+
+        total_distance = total_distance + dist;
+
+    }
+
+    // Turn rover 90 degrees right:
+    // - update rover's direction.
+    function quarter_turn_right() {
+
+        // *** Your answer here. ***
+        if (dir === "N") {
+            dir = "E";
+        } else if (dir === "E") {
+            dir = "S";
+        } else if (dir === "S") {
+            dir = "W";
+        } else if (dir === "W") {
+            dir = "N";
+        }
+    }
+
+    // Return rover's current (x, y) coordinates in a pair.
+    function get_location() {
+
+        // *** Your answer here. ***
+        return pair(x, y);
+    }
+
+    // Return rover's current direction (as "N", "E", "S", or "W").
+    function get_direction() {
+
+        // *** Your answer here. ***
+        return dir;
+
+    }
+
+    // Return total distance travelled by rover.
+    function get_total_distance() {
+
+        // *** Your answer here. ***
+        return total_distance;
+
+    }
+
+    function dispatch(m) {
+        if (m === "move_forward") {
+            return move_forward;
+        } else if (m === "quarter_turn_right") {
+            return quarter_turn_right;
+        } else if (m === "get_location") {
+            return get_location;
+        } else if (m === "get_direction") {
+            return get_direction;
+        } else if (m === "get_total_distance") {
+            return get_total_distance;
+        } else {
+            error(m, "Unknown operation");
+        }
+    }
+
+    // Check that input initial direction is valid.
+    if (init_dir === "N" || init_dir === "E" ||
+        init_dir === "S" || init_dir === "W") {
+        // nothing
+    } else {
+        error(init_dir, "Unknown initial direction");
+    }
+
+    return dispatch;
+}
+
+
+// Navigate a rover.
+// - target_loc: a pair [x, y] that contains the (x, y) coordinates of
+//               the rover's target location; x and y must be integers.
+
+function navigate_rover(rover, target_loc) {
+
+    let nav_step_count = 0;
+
+    // Display a navigation step.
+    function display_nav_step(step_str) {
+        nav_step_count = nav_step_count + 1;
+        display("  Step " + stringify(nav_step_count) + ": " + step_str);
+    }
+
+    // Turn rover 90 degrees right until the desired direction.
+    function turn_rover_until(wanted_dir) {
+        if (rover("get_direction")() !== wanted_dir) {
+            display_nav_step("Quarter turn right");
+            rover("quarter_turn_right")();
+            turn_rover_until(wanted_dir);
+        } else { }
+    }
+
+    display("Rover starting location: " + stringify(rover("get_location")()));
+    display("Rover starting direction: " + rover("get_direction")());
+    display("Moving to target location " + stringify(target_loc) + ":");
+
+
+    // *** Your answer here. ***
+    const current_loc = rover("get_location")();
+    const x = head(current_loc);
+    const y = tail(current_loc);
+
+    const tx = head(target_loc);
+    const ty = tail(target_loc);
+
+    // Move in x-direction
+    if (tx > x) {
+        turn_rover_until("E");
+        const dist = tx - x;
+        display_nav_step("Move forward " + stringify(dist) + " meters");
+        rover("move_forward")(dist);
+    } else if (tx < x) {
+        turn_rover_until("W");
+        const dist = x - tx;
+        display_nav_step("Move forward " + stringify(dist) + " meters");
+        rover("move_forward")(dist);
+    } else { }
+
+    // Move in y-direction
+    if (ty > y) {
+        turn_rover_until("N");
+        const dist = ty - y;
+        display_nav_step("Move forward " + stringify(dist) + " meters");
+        rover("move_forward")(dist);
+    } else if (ty < y) {
+        turn_rover_until("S");
+        const dist = y - ty;
+        display_nav_step("Move forward " + stringify(dist) + " meters");
+        rover("move_forward")(dist);
+    } else { }
+
+
+    display("Rover current location: " + stringify(rover("get_location")()));
+    display("Rover current direction: " + rover("get_direction")());
+    display("Rover total distance travelled: " + stringify(rover("get_total_distance")()));
+}
+
+// TEST:
+
+const my_rover = make_rover(pair(3, 4), "S");
+navigate_rover(my_rover, pair(10, 0));

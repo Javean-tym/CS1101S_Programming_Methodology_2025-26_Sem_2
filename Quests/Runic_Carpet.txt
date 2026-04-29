@@ -1,0 +1,29 @@
+function persian(rune, count) {
+    // Row of hearts
+    const horizontal_hearts = quarter_turn_right(stackn(count, quarter_turn_left(rune)));
+    // Middle Middle Piece
+    const middle_piece = make_cross(rune);
+    // Side stack of runes
+    const stack_of_runes = stackn(count - 2, rune);
+    // Total Middle Piece
+    const middle_piece_2 = beside_frac((count - 1) / count, beside_frac(1/(count - 1), stack_of_runes, middle_piece), stack_of_runes);
+    // Top part Only
+    const stack_top = stack_frac(1/4, horizontal_hearts, middle_piece_2);
+    // All together now
+    const total_stack = stack_frac(4/5, stack_top, horizontal_hearts);
+    
+
+    // your answer here
+    return total_stack;
+}
+
+// Tests
+show(persian(make_cross(rcross), 5));
+const paw = from_url("https://i.imgur.com/GJg95B8.png");
+show(persian(paw, 5));
+
+
+// === Comment ===
+Check your outputs for different inputs! Do they meet the expected output?
+
+Is your code generalisable to all input arguments "count"?

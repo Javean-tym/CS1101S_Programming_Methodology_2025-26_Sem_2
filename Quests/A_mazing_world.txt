@@ -1,0 +1,273 @@
+// TASK 1
+
+function find_shortest_path_length(maze, start_row, start_col) {
+    const rows = array_length(maze);
+    const cols = array_length(maze[0]);
+    
+    // *** Your answer here. ***
+    let dist = 0;
+    let col_list = null;
+    const temp_maze = [];   // Created a temporary maze
+    for (let r = 0; r < rows; r = r + 1){
+        temp_maze[r] = [];
+        for (let c = 0; c < cols; c = c + 1){
+            temp_maze[r][c] = maze[r][c];
+        }
+    }
+    
+    display(temp_maze);
+    
+    function explore_dist(r, c) {
+        if (r < 0 || r >= rows || c < 0 || c >= cols ||
+        temp_maze[r][c] === "#" || temp_maze[r][c] === "Visited") {
+            return Infinity;
+        }
+
+        if (temp_maze[r][c] === "G") {
+            return 0;
+        }
+        temp_maze[r][c] = "Visited";
+
+        const up = explore_dist(r - 1, c);
+        const down = explore_dist(r + 1, c);
+        const left = explore_dist(r, c - 1);
+        const right = explore_dist(r, c + 1);
+
+        const shortest = math_min(up, down, left, right);
+
+
+        return shortest === Infinity ? Infinity : shortest + 1;
+    }
+    
+    return explore_dist(start_row, start_col);
+    
+    
+}
+
+
+// TESTS:
+
+const maze1 = [
+[".", ".", ".", "#", "#", "#"],
+[".", "#", ".", ".", ".", "#"],
+[".", ".", ".", "#", ".", "#"],
+["#", ".", "#", "#", ".", "."],
+[".", ".", "#", "G", "#", "."],
+["#", ".", "#", ".", ".", "."],
+["#", ".", ".", ".", "#", "."],
+["#", ".", "#", ".", ".", "."]];
+
+display(find_shortest_path_length(maze1, 0, 1));
+// Expected output: 12
+
+display(find_shortest_path_length(maze1, 7, 5));
+// Expected output: 5
+
+display(find_shortest_path_length(maze1, 2, 2));
+// Expected output: 9
+
+
+const maze2 = [
+[".", ".", ".", ".", "."],
+[".", "#", ".", "#", "."],
+[".", ".", ".", ".", "."],
+[".", "#", ".", "#", "."],
+[".", ".", ".", ".", "."],
+[".", "#", ".", "#", "."],
+[".", ".", ".", ".", "G"]];
+
+display(find_shortest_path_length(maze2, 0, 0));
+// Expected output: 10
+
+
+// TASK 2
+function print_all_paths(len, maze, start_row, start_col) {
+    const rows = array_length(maze);
+    const cols = array_length(maze[0]);
+    const path = []; 
+
+    const temp_maze = [];   // Created a temporary maze
+    for (let r = 0; r < rows; r = r + 1){
+        temp_maze[r] = [];
+        for (let c = 0; c < cols; c = c + 1){
+            temp_maze[r][c] = maze[r][c];
+        }
+    }
+    
+    function explore(r, c, len, path) {
+        if (r < 0 || r >= rows || c < 0 || c >= cols ||
+        temp_maze[r][c] === "#" || temp_maze[r][c] === "Visited") {
+            
+        }
+        
+        const new_path = append(path, list(list(r, c)));
+
+        if (temp_maze[r][c] === "G") {
+            if (len === 0) {
+                print_one_path(new_path);
+            }
+        }
+        
+        if (len === 0) {
+        }
+        
+        const temp = temp_maze[r][c];
+        temp_maze[r][c] = "Visited";
+
+
+        explore(r - 1, c, len - 1, new_path);   // North
+        explore(r + 1, c, len - 1, new_path);   // South
+        explore(r, c - 1, len - 1, new_path);   // West
+        explore(r, c + 1, len - 1, new_path);   // East
+        
+        temp_maze[r][c] = temp;
+
+    }
+    
+    return explore(start_row, start_col, len, list());
+}
+
+
+// Prints all the cell locations along a path.
+// The parameter path is an array of pairs, where each
+// pair [r, c] is a cell's location along the given path.
+// Note that a path that is path_len long has (path_len + 1)
+// cell locations.
+
+function print_one_path(path, path_len) {
+    let str = stringify(path[0]);
+    for (let i = 1; i <= path_len; i = i + 1) {
+        str = str + "-->" + stringify(path[i]);
+    }
+    display(str);
+}
+
+
+
+
+// TESTS:
+
+const maze1 = [
+[".", ".", ".", "#", "#", "#"],
+[".", "#", ".", ".", ".", "#"],
+[".", ".", ".", "#", ".", "#"],
+["#", ".", "#", "#", ".", "."],
+[".", ".", "#", "G", "#", "."],
+["#", ".", "#", ".", ".", "."],
+["#", ".", ".", ".", "#", "."],
+["#", ".", "#", ".", ".", "."]];
+
+print_all_paths(12, maze1, 0, 1);
+// Expected output:
+// "[0, 1]-->[0, 2]-->[1, 2]-->[1, 3]-->[1, 4]-->[2, 4]-->[3, 4]-->[3, 5]-->[4, 5]-->[5, 5]-->[5, 4]-->[5, 3]-->[4, 3]"
+// "[0, 1]-->[0, 2]-->[1, 2]-->[2, 2]-->[2, 1]-->[3, 1]-->[4, 1]-->[5, 1]-->[6, 1]-->[6, 2]-->[6, 3]-->[5, 3]-->[4, 3]"
+// "[0, 1]-->[0, 0]-->[1, 0]-->[2, 0]-->[2, 1]-->[3, 1]-->[4, 1]-->[5, 1]-->[6, 1]-->[6, 2]-->[6, 3]-->[5, 3]-->[4, 3]"
+display("=====================================");
+
+print_all_paths(16, maze1, 0, 1);
+// Expected output:
+// "[0, 1]-->[0, 2]-->[1, 2]-->[1, 3]-->[1, 4]-->[2, 4]-->[3, 4]-->[3, 5]-->[4, 5]-->[5, 5]-->[6, 5]-->[7, 5]-->[7, 4]-->[7, 3]-->[6, 3]-->[5, 3]-->[4, 3]"
+// "[0, 1]-->[0, 0]-->[1, 0]-->[2, 0]-->[2, 1]-->[2, 2]-->[1, 2]-->[1, 3]-->[1, 4]-->[2, 4]-->[3, 4]-->[3, 5]-->[4, 5]-->[5, 5]-->[5, 4]-->[5, 3]-->[4, 3]"
+display("=====================================");
+
+print_all_paths(5, maze1, 7, 5);
+// Expected output:
+// "[7, 5]-->[6, 5]-->[5, 5]-->[5, 4]-->[5, 3]-->[4, 3]"
+// "[7, 5]-->[7, 4]-->[7, 3]-->[6, 3]-->[5, 3]-->[4, 3]"
+display("=====================================");
+
+print_all_paths(9, maze1, 2, 2);
+// Expected output:
+// "[2, 2]-->[2, 1]-->[3, 1]-->[4, 1]-->[5, 1]-->[6, 1]-->[6, 2]-->[6, 3]-->[5, 3]-->[4, 3]"
+display("=====================================");
+
+
+const maze2 = [
+[".", ".", ".", ".", "."],
+[".", "#", ".", "#", "."],
+[".", ".", ".", ".", "."],
+[".", "#", ".", "#", "."],
+[".", ".", ".", ".", "."],
+[".", "#", ".", "#", "."],
+[".", ".", ".", ".", "G"]];
+
+print_all_paths(10, maze2, 0, 0);
+// Expected output:
+// "[0, 0]-->[0, 1]-->[0, 2]-->[0, 3]-->[0, 4]-->[1, 4]-->[2, 4]-->[3, 4]-->[4, 4]-->[5, 4]-->[6, 4]"
+// "[0, 0]-->[0, 1]-->[0, 2]-->[1, 2]-->[2, 2]-->[2, 3]-->[2, 4]-->[3, 4]-->[4, 4]-->[5, 4]-->[6, 4]"
+// "[0, 0]-->[0, 1]-->[0, 2]-->[1, 2]-->[2, 2]-->[3, 2]-->[4, 2]-->[4, 3]-->[4, 4]-->[5, 4]-->[6, 4]"
+// "[0, 0]-->[0, 1]-->[0, 2]-->[1, 2]-->[2, 2]-->[3, 2]-->[4, 2]-->[5, 2]-->[6, 2]-->[6, 3]-->[6, 4]"
+// "[0, 0]-->[1, 0]-->[2, 0]-->[2, 1]-->[2, 2]-->[2, 3]-->[2, 4]-->[3, 4]-->[4, 4]-->[5, 4]-->[6, 4]"
+// "[0, 0]-->[1, 0]-->[2, 0]-->[2, 1]-->[2, 2]-->[3, 2]-->[4, 2]-->[4, 3]-->[4, 4]-->[5, 4]-->[6, 4]"
+// "[0, 0]-->[1, 0]-->[2, 0]-->[2, 1]-->[2, 2]-->[3, 2]-->[4, 2]-->[5, 2]-->[6, 2]-->[6, 3]-->[6, 4]"
+// "[0, 0]-->[1, 0]-->[2, 0]-->[3, 0]-->[4, 0]-->[4, 1]-->[4, 2]-->[4, 3]-->[4, 4]-->[5, 4]-->[6, 4]"
+// "[0, 0]-->[1, 0]-->[2, 0]-->[3, 0]-->[4, 0]-->[4, 1]-->[4, 2]-->[5, 2]-->[6, 2]-->[6, 3]-->[6, 4]"
+// "[0, 0]-->[1, 0]-->[2, 0]-->[3, 0]-->[4, 0]-->[5, 0]-->[6, 0]-->[6, 1]-->[6, 2]-->[6, 3]-->[6, 4]"
+display("=====================================");
+
+
+// === Comment for Task 1 ===
+I think having visited memory might be harming your search since it can go down an unoptimal path all the way and mark its whole path as visited, preventing a potentially optimal solution from using any cell in that path. LMK if disagree
+
+/* SOLUTION EXPLANATION:
+
+From the start position, we explore each of the 4 neighbouring cells in turn; and from each of these cells, we in turn explore its neighbouring cells, and so on (in a recursive manner). The shortest path length to the goal from a cell, is the minimum of the shortest paths to the goal from its 4 neighbours, plus 1.
+
+During exploration, to prevent the path from going in a cycle indefinitely, we can place temporary obstacles in the cells that have been visited along the path, and then remove the temporary obstacles when we backtrack (unwind) along the path. */
+
+function findshortestpathlength(maze, startrow, startcol) { const rows = arraylength(maze); const cols = array_length(maze[0]);
+
+function min_path_len(r, c) {
+    if (r < 0 || r >= rows || c < 0 || c >= cols) {
+        return Infinity;
+    } else if (maze[r][c] === "#") {
+        return Infinity;
+    } else if (maze[r][c] === "G") {
+        return 0;
+    } else {
+        const orig_cell_val = maze[r][c];
+        maze[r][c] = "#";
+
+        const east  = min_path_len(r, c + 1);
+        const north = min_path_len(r - 1, c);
+        const west  = min_path_len(r, c - 1);
+        const south = min_path_len(r + 1, c);
+
+        maze[r][c] = orig_cell_val;
+
+        return 1 + math_min(east, north, west, south);
+    }
+}
+
+return min_path_len(start_row, start_col);
+}
+
+// === Comment for Task 2 ===
+function printallpaths(len, maze, startrow, startcol) { const rows = arraylength(maze); const cols = arraylength(maze[0]); const path = []; // An array of pairs, each pair [r, c] // is a cell's location along the path.
+
+function make_step(r, c, step_count) {
+    if (r < 0 || r >= rows || c < 0 || c >= cols) {
+        // do nothing
+    } else if (maze[r][c] === "#") {
+        // do nothing
+    } else if (maze[r][c] === "G") {
+        path[step_count] = pair(r, c);
+        if (step_count === len) {
+            print_one_path(path, len);
+        } else { }
+    } else {
+        path[step_count] = pair(r, c);
+        if (step_count < len) {
+            const orig_cell_val = maze[r][c];
+            maze[r][c] = "#";
+            make_step(r, c + 1, step_count + 1); // go east
+            make_step(r - 1, c, step_count + 1); // go north
+            make_step(r, c - 1, step_count + 1); // go west
+            make_step(r + 1, c, step_count + 1); // go south
+            maze[r][c] = orig_cell_val;
+        } else { }
+    }
+}
+
+return make_step(start_row, start_col, 0);
+}

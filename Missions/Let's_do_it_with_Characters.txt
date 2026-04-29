@@ -1,0 +1,276 @@
+// TASK 1
+
+function draw_rectangle_outline(canvas, rect_x, rect_y,
+                                rect_width, rect_height, char) {
+    const canvas_width = array_length(canvas[0]);
+    const canvas_height = array_length(canvas);
+
+    // *** Your answer here. ***
+    for (let y = rect_y; y < rect_y + rect_height; y = y + 1) {
+        for (let x = rect_x; x < rect_x + rect_width; x = x + 1) {
+
+            if (x >= 0 && x < canvas_width &&
+                y >= 0 && y < canvas_height) {
+
+                if (x === rect_x || x === rect_x + rect_width - 1 || y === rect_y || y === rect_y + rect_height - 1) {
+                    canvas[y][x] = char;
+                }
+            }
+        }
+    }
+}
+
+// DO NOT MODIFY THIS FUNCTION.
+// Creates and returns a width x height canvas that is entirely
+// initilized/cleared to the character in initial_char.
+// Note that initial_char is a single-character string.
+function make_canvas(width, height, initial_char) {
+    const canvas = [];
+    for (let y = 0; y < height; y = y + 1) {
+        canvas[y] = [];
+        for (let x = 0; x < width; x = x + 1) {
+            canvas[y][x] = initial_char;
+        }
+    }
+    return canvas;
+}
+
+// DO NOT MODIFY THIS FUNCTION.
+// Display the character canvas.
+function show_canvas(canvas) {
+    const width = array_length(canvas[0]);
+    const height = array_length(canvas);
+
+    for (let y = 0; y < height; y = y + 1) {
+        let s = " ";
+        for (let x = 0; x < width; x = x + 1) {
+            s = s + canvas[y][x] + " ";
+        }
+        display(s);
+    }
+}
+
+// TESTS:
+const my_canvas = make_canvas(21, 10, ".");
+display("-------------------------------------------");
+show_canvas(my_canvas);
+display("-------------------------------------------");
+draw_rectangle_outline(my_canvas, 2, 1, 17, 8, "X");
+show_canvas(my_canvas);
+display("-------------------------------------------");
+draw_rectangle_outline(my_canvas, -2, 5, 12, 8, "#");
+show_canvas(my_canvas);
+display("-------------------------------------------");
+draw_rectangle_outline(my_canvas, 14, 3, 10, 4, "A");
+show_canvas(my_canvas);
+display("-------------------------------------------");
+
+/*
+Expected displayed result:
+
+"-------------------------------------------"
+" . . . . . . . . . . . . . . . . . . . . . "
+" . . . . . . . . . . . . . . . . . . . . . "
+" . . . . . . . . . . . . . . . . . . . . . "
+" . . . . . . . . . . . . . . . . . . . . . "
+" . . . . . . . . . . . . . . . . . . . . . "
+" . . . . . . . . . . . . . . . . . . . . . "
+" . . . . . . . . . . . . . . . . . . . . . "
+" . . . . . . . . . . . . . . . . . . . . . "
+" . . . . . . . . . . . . . . . . . . . . . "
+" . . . . . . . . . . . . . . . . . . . . . "
+"-------------------------------------------"
+" . . . . . . . . . . . . . . . . . . . . . "
+" . . X X X X X X X X X X X X X X X X X . . "
+" . . X . . . . . . . . . . . . . . . X . . "
+" . . X . . . . . . . . . . . . . . . X . . "
+" . . X . . . . . . . . . . . . . . . X . . "
+" . . X . . . . . . . . . . . . . . . X . . "
+" . . X . . . . . . . . . . . . . . . X . . "
+" . . X . . . . . . . . . . . . . . . X . . "
+" . . X X X X X X X X X X X X X X X X X . . "
+" . . . . . . . . . . . . . . . . . . . . . "
+"-------------------------------------------"
+" . . . . . . . . . . . . . . . . . . . . . "
+" . . X X X X X X X X X X X X X X X X X . . "
+" . . X . . . . . . . . . . . . . . . X . . "
+" . . X . . . . . . . . . . . . . . . X . . "
+" . . X . . . . . . . . . . . . . . . X . . "
+" # # # # # # # # # # . . . . . . . . X . . "
+" . . X . . . . . . # . . . . . . . . X . . "
+" . . X . . . . . . # . . . . . . . . X . . "
+" . . X X X X X X X # X X X X X X X X X . . "
+" . . . . . . . . . # . . . . . . . . . . . "
+"-------------------------------------------"
+" . . . . . . . . . . . . . . . . . . . . . "
+" . . X X X X X X X X X X X X X X X X X . . "
+" . . X . . . . . . . . . . . . . . . X . . "
+" . . X . . . . . . . . . . . A A A A A A A "
+" . . X . . . . . . . . . . . A . . . X . . "
+" # # # # # # # # # # . . . . A . . . X . . "
+" . . X . . . . . . # . . . . A A A A A A A "
+" . . X . . . . . . # . . . . . . . . X . . "
+" . . X X X X X X X # X X X X X X X X X . . "
+" . . . . . . . . . # . . . . . . . . . . . "
+"-------------------------------------------"
+*/
+
+
+
+
+
+
+// TASK 2
+
+// *** Copy your draw_rectangle_outline function for Task 1 here.
+function draw_rectangle_outline(canvas, rect_x, rect_y,
+                                rect_width, rect_height, char) {
+    const canvas_width = array_length(canvas[0]);
+    const canvas_height = array_length(canvas);
+
+    // *** Your answer here. ***
+    for (let y = rect_y; y < rect_y + rect_height; y = y + 1) {
+        for (let x = rect_x; x < rect_x + rect_width; x = x + 1) {
+
+            if (x >= 0 && x < canvas_width &&
+                y >= 0 && y < canvas_height) {
+
+                if (x === rect_x || x === rect_x + rect_width - 1 || y === rect_y || y === rect_y + rect_height - 1) {
+                    canvas[y][x] = char;
+                }
+            }
+        }
+    }
+}
+
+function floodfill(canvas, start_x, start_y, new_char) {
+    const canvas_width = array_length(canvas[0]);
+    const canvas_height = array_length(canvas);
+
+    // *** Your answer here. ***
+    if (start_x < 0 || start_x >= canvas_width || start_y < 0 || start_y >= canvas_height) {
+        return undefined;
+    }
+
+    const original_char = canvas[start_y][start_x];
+
+    if (original_char === new_char) {
+        return undefined;
+    }
+
+    function fill(x, y) {
+        if (x < 0 || x >= canvas_width || y < 0 || y >= canvas_height) {
+            return undefined;
+        }
+
+        if (canvas[y][x] !== original_char) {
+            return undefined;
+        }
+
+        canvas[y][x] = new_char;
+
+        fill(x + 1, y);
+        fill(x - 1, y);
+        fill(x, y + 1);
+        fill(x, y - 1);
+
+        return undefined;
+    }
+
+    fill(start_x, start_y);
+    return undefined;
+}
+
+// DO NOT MODIFY THIS FUNCTION.
+function make_canvas(width, height, initial_char) {
+    const canvas = [];
+    for (let y = 0; y < height; y = y + 1) {
+        canvas[y] = [];
+        for (let x = 0; x < width; x = x + 1) {
+            canvas[y][x] = initial_char;
+        }
+    }
+    return canvas;
+}
+
+// DO NOT MODIFY THIS FUNCTION.
+function show_canvas(canvas) {
+    const width = array_length(canvas[0]);
+    const height = array_length(canvas);
+
+    for (let y = 0; y < height; y = y + 1) {
+        let s = " ";
+        for (let x = 0; x < width; x = x + 1) {
+            s = s + canvas[y][x] + " ";
+        }
+        display(s);
+    }
+}
+
+// TESTS:
+const my_canvas = make_canvas(21, 10, ".");
+draw_rectangle_outline(my_canvas, 2, 1, 17, 8, "X");
+draw_rectangle_outline(my_canvas, -2, 5, 12, 8, "#");
+draw_rectangle_outline(my_canvas, 14, 3, 10, 4, "A");
+display("-------------------------------------------");
+show_canvas(my_canvas);
+display("-------------------------------------------");
+floodfill(my_canvas, 0, 0, "|");
+show_canvas(my_canvas);
+display("-------------------------------------------");
+floodfill(my_canvas, 5, 3, "=");
+show_canvas(my_canvas);
+display("-------------------------------------------");
+floodfill(my_canvas, 5, 3, "-");
+show_canvas(my_canvas);
+display("-------------------------------------------");
+
+/*
+Expected displayed result:
+
+"-------------------------------------------"
+" . . . . . . . . . . . . . . . . . . . . . "
+" . . X X X X X X X X X X X X X X X X X . . "
+" . . X . . . . . . . . . . . . . . . X . . "
+" . . X . . . . . . . . . . . A A A A A A A "
+" . . X . . . . . . . . . . . A . . . X . . "
+" # # # # # # # # # # . . . . A . . . X . . "
+" . . X . . . . . . # . . . . A A A A A A A "
+" . . X . . . . . . # . . . . . . . . X . . "
+" . . X X X X X X X # X X X X X X X X X . . "
+" . . . . . . . . . # . . . . . . . . . . . "
+"-------------------------------------------"
+" | | | | | | | | | | | | | | | | | | | | | "
+" | | X X X X X X X X X X X X X X X X X | | "
+" | | X . . . . . . . . . . . . . . . X | | "
+" | | X . . . . . . . . . . . A A A A A A A "
+" | | X . . . . . . . . . . . A . . . X . . "
+" # # # # # # # # # # . . . . A . . . X . . "
+" . . X . . . . . . # . . . . A A A A A A A "
+" . . X . . . . . . # . . . . . . . . X . . "
+" . . X X X X X X X # X X X X X X X X X . . "
+" . . . . . . . . . # . . . . . . . . . . . "
+"-------------------------------------------"
+" | | | | | | | | | | | | | | | | | | | | | "
+" | | X X X X X X X X X X X X X X X X X | | "
+" | | X = = = = = = = = = = = = = = = X | | "
+" | | X = = = = = = = = = = = A A A A A A A "
+" | | X = = = = = = = = = = = A . . . X . . "
+" # # # # # # # # # # = = = = A . . . X . . "
+" . . X . . . . . . # = = = = A A A A A A A "
+" . . X . . . . . . # = = = = = = = = X . . "
+" . . X X X X X X X # X X X X X X X X X . . "
+" . . . . . . . . . # . . . . . . . . . . . "
+"-------------------------------------------"
+" | | | | | | | | | | | | | | | | | | | | | "
+" | | X X X X X X X X X X X X X X X X X | | "
+" | | X - - - - - - - - - - - - - - - X | | "
+" | | X - - - - - - - - - - - A A A A A A A "
+" | | X - - - - - - - - - - - A . . . X . . "
+" # # # # # # # # # # - - - - A . . . X . . "
+" . . X . . . . . . # - - - - A A A A A A A "
+" . . X . . . . . . # - - - - - - - - X . . "
+" . . X X X X X X X # X X X X X X X X X . . "
+" . . . . . . . . . # . . . . . . . . . . . "
+"-------------------------------------------"
+*/

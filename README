@@ -1,0 +1,15 @@
+Personal Disclaimer and Usage Policy
+This repository contains my personal solutions to the missions and quests assigned throughout the CS1101S module. The primary purpose of this collection is to document my learning journey and serve as a technical reference for my own future use.
+
+Academic Integrity: These solutions are provided for reference and pedagogical purposes only. In accordance with the NUS Code of Student Conduct, users are strictly prohibited from copying this code for their own graded submissions.
+
+Constructive Learning: If you are currently enrolled in the course and are stuck on a specific problem, I encourage you to use these notes to understand the logic and concepts rather than the final syntax.
+
+Non-Commercial Use: This content is not intended for commercial distribution.
+
+Copyright Notice: All problem statements and task descriptions are the intellectual property of the National University of Singapore (NUS).
+
+Understanding the Marker Feedback
+Programming is an iterative process. To provide a realistic view of the learning curve, I have included my original submissions alongside Marker Comments.
+
+Note on Accuracy: Some initial solutions may contain logical errors or sub-optimal implementations. Please refer to the specific feedback sections (denoted by comments) to understand the corrections and the reasoning behind more efficient or idiomatic Source (JavaScript) implementations.

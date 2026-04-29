@@ -1,0 +1,39 @@
+// Question 1:
+function steps(r1, r2, r3, r4){
+    const left = stack(overlay(r4, blank), overlay(blank, r3)); // Stacking
+    const right = stack(overlay(blank, r1), overlay(r2, blank)); // Stacking
+    const left_side = beside(left, blank); // Beside
+    const right_side = beside(blank, right); // Beside
+    
+    
+    return  overlay_frac(1/2, left_side, right_side);  // Overlay only takes in 2 argument, 
+}
+
+// Tests
+show(steps(rcross, triangle, corner, nova));
+hollusion(steps(rcross, triangle, corner, nova));
+
+// Question 2:
+function cone(n, rune){
+    const count = n;
+    
+    function sub_cone(n, rune){
+        return n === 2 ? overlay(scale(1/count, rune), scale(2/count, rune))
+        : overlay_frac(0.75, sub_cone(n-1, rune), scale(n/count, rune));
+    }
+    return sub_cone(n, rune);
+}
+
+
+// Tests
+show(cone(4, circle));
+show(cone(5, circle));
+
+// === Comment For Question 2 ===
+Good job overall!
+
+For this question, this works! But is the base case as simple as can be? (i.e. Is the smallest case n === 2 ?)
+
+Hint: You actually don't need a helper function: sub_cone
+
+Hint2: Think about how to get a cone of size n given a cone of size n - 1 (i.e. What should you return for cone(n) using the function call cone(n-1)

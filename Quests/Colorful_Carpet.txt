@@ -1,0 +1,59 @@
+// Task 1
+function besiden(n, rune) {
+    // your solution goes here
+    return n === 1
+    ? rune
+    : beside_frac(1/n, rune, besiden(n-1, rune));
+}
+
+// Test
+show(besiden(7, heart));
+
+// Task 2
+// paste your besiden function from the
+// previous question here
+function besiden(n, rune) {
+    // your solution goes here
+    return n === 1
+    ? rune
+    : beside_frac(1/n, rune, besiden(n-1, rune));
+}
+
+function carpet(n, m, rune) {
+    // your solution goes here
+    return stackn(m, besiden(n, rune));
+}
+
+// Test
+show(carpet(7, 5, heart));
+
+// Task 4
+function random_horizontal(n, rune, count){
+        return count === 1 
+        ? random_color(rune)
+        : beside_frac(
+            1/count, random_color(rune), 
+            random_horizontal(n, rune, count -1)
+            );
+}
+
+function random_vertical(n, m, rune, count){
+    return count === 1
+    ? random_horizontal(n, rune, n)
+    : stack_frac(
+        1/count, random_horizontal(n, rune, n), 
+        random_vertical(n, m, rune, count - 1)
+    );
+}
+
+function randomly_colored_carpet(n, m, rune) {
+    // your solution goes here
+    return random_vertical(n, m, rune, m);
+    
+}
+
+
+
+// Test
+show(randomly_colored_carpet(10, 10, heart));
+// should produce a carpet as shown in the title picture of this quest.

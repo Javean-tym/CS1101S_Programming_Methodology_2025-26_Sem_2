@@ -1,0 +1,121 @@
+// TASK 1
+
+function d_split_list(xs) {
+
+    // *** Your answer here. ***
+    const xs_length = length(xs);
+    let first_half_length = 0;
+    let second_half = null;
+    let curr = xs;
+    
+    first_half_length =
+        xs_length % 2 === 0 ? xs_length / 2 : math_floor(xs_length / 2) + 1;
+    
+    let i = 0;
+    while (i < first_half_length - 1) {
+        curr = tail(curr);
+        i = i + 1;
+      }
+    
+      second_half = tail(curr);
+      set_tail(curr, null);
+    
+      return pair(xs, second_half);
+
+}
+
+// TEST:
+const my_list1 = list(1, 2, 3, 4, 5, 6);
+const my_list2 = list(5, 4, 3, 2, 1);
+d_split_list(my_list1);
+d_split_list(my_list2);
+
+// TASK 2
+
+function d_merge(xs, ys) {
+
+    if (is_null(xs)) {
+        return ys;
+    } else if (is_null(ys)) {
+        return xs;
+    } else if (head(xs) <= head(ys)) {
+        set_tail(xs, d_merge(tail(xs), ys));
+        return xs;
+    } else {
+        set_tail(ys, d_merge(xs, tail(ys)));
+        return ys;
+    }
+
+}
+
+// TEST:
+const my_list1 = list(2, 4, 5, 9);
+const my_list2 = list(3, 5, 8);
+d_merge(my_list1, my_list2);
+
+// TASK 3
+
+// Copy-and-paste your d_split_list function for Task 1 here.
+function d_split_list(xs) {
+
+    // *** Your answer here. ***
+    const xs_length = length(xs);
+    let first_half_length = 0;
+    let second_half = null;
+    let curr = xs;
+    
+    first_half_length =
+        xs_length % 2 === 0 ? xs_length / 2 : math_floor(xs_length / 2) + 1;
+    
+    let i = 0;
+    while (i < first_half_length - 1) {
+        curr = tail(curr);
+        i = i + 1;
+      }
+    
+      second_half = tail(curr);
+      set_tail(curr, null);
+    
+      return pair(xs, second_half);
+
+}
+
+
+// Copy-and-paste your d_merge function for Task 2 here.
+function d_merge(xs, ys) {
+
+    if (is_null(xs)) {
+        return ys;
+    } else if (is_null(ys)) {
+        return xs;
+    } else if (head(xs) <= head(ys)) {
+        set_tail(xs, d_merge(tail(xs), ys));
+        return xs;
+    } else {
+        set_tail(ys, d_merge(xs, tail(ys)));
+        return ys;
+    }
+
+}
+
+function d_merge_sort(xs) {
+
+    // *** Your answer here. ***
+    if (is_null(xs) || is_null(tail(xs))) {
+        return xs;
+    } else {
+        const halves = d_split_list(xs);
+        const left = head(halves);
+        const right = tail(halves);
+
+        const sorted_left = d_merge_sort(left);
+        const sorted_right = d_merge_sort(right);
+
+        return d_merge(sorted_left, sorted_right);
+    }
+
+}
+
+// TEST:
+const my_list = list(7, 2, 4, 6, 9, 1, 5, 8, 3, 6);
+d_merge_sort(my_list);

@@ -1,0 +1,59 @@
+// Question 1
+function fractal(pic, n) { 
+    // your answer here
+    return n === 1 ? pic : beside(pic, fractal(stack(pic,pic), n -1)) ;
+    // beside (pic, stack(pic,pic)) will stack the previous image on top of each other, * then **
+    // then cannot pass in the whole thing cause it will replicate also, so pass in the stacked image only
+    // :) Yesssss!!!!1 finallttrsfnajnsfkj
+    // n is like the count or the column
+}
+
+// Test
+show(fractal(make_cross(rcross), 5));
+// show(fractal(make_cross(rcross), 3));
+
+
+// Question 2
+// function hook(frac) {
+    // return frac === 0 ? stack(square, blank): stack(square, beside_frac(1- frac, blank, square));
+// }
+
+// Arrow Function: Trying only, the top fucntion is the same as this one, pls dont penalise!!!
+const hook = (frac) => frac === 0 ? stack(square, blank): stack(square, beside_frac(1- frac, blank, square));
+
+// Test
+show(hook(1));
+show(hook(0));
+show(hook(1/2));
+show(hook(1/5));
+
+// show(blank);
+
+// Blank is white
+// square is black
+
+
+// Question 3
+function spiral(thickness, depth) {
+    // your answer here
+    const hook_structure = stack_frac(thickness, hook(thickness), blank);
+    return depth <= 1 ? hook_structure :  stack_frac(thickness, hook(thickness), quarter_turn_right(spiral(thickness, depth - 1)));
+    // Explanation for difficult code that i might not even know how to explain,
+    /*
+        1. the const hook_structure dont mistake it for the rune return by hook(), the function only like change the vertical ratio and not the horizontal one
+        2. for the else condition or the alternative(after the ":", it created the connecting part or something like that, example for depth=2, it will create the "--" and 
+        stack with the rotated hook_structure)
+    */
+}
+
+// copy your hook function from Question 2 here if required
+const hook = (frac) => frac === 0 ? stack(square, blank): stack(square, beside_frac(1- frac/2, blank, square));
+
+// Test
+// show(spiral(1 / 5, 20));
+show(spiral(1, 1));
+show(spiral(1 / 2, 1));
+show(spiral(1 / 5, 1));
+show(spiral(1 / 5, 2));
+show(spiral(1 / 5, 3));
+show(spiral(1 / 5, 20));

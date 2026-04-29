@@ -1,0 +1,14 @@
+// Question 1
+function reflect_through_y_axis(curve){
+    return t => make_point(-x_of(curve(t)),  y_of(curve(t)));
+}
+
+// Question 2
+function close(c){
+    return t => t < 0.5 
+        ? c(2 * t)        
+        : c(2 - 2 * t);   
+}
+
+// === Comment Given for Question 2 ===
+This works! But is there something u can do using abstractions given in the question and the background info? Look at invert and connect_ends

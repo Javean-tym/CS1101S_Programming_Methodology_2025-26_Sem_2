@@ -1,0 +1,114 @@
+// TASK 1
+
+function max_flies_to_eat(tile_flies) {
+    const len = array_length(tile_flies);
+    // *** Your answer here. ***
+    function helper(r, c, array){
+        if (r >= array_length(array) || c >= array_length(array[r]) || 
+        r < 0 || c < 0){
+            return 0;
+        } else if  (r === (len - 1)) {
+            return array[r][c];
+        } else {
+            const curr_tile_flies = array[r][c];
+            return curr_tile_flies + math_max(
+                helper(r + 1, c -  1, array),
+                helper(r + 1, c, array),
+                helper(r + 1, c + 1, array)
+            );
+        }
+        
+    } 
+    
+    let max_no = 0;
+    for (let col = 0; col < array_length(tile_flies[0]); col = col + 1){
+        max_no = math_max(max_no, helper(0, col, tile_flies));
+    } 
+    
+    return max_no;
+}
+
+// TEST:
+const tile_flies = [[3, 1, 7, 4, 2],
+                    [2, 1, 3, 1, 1],
+                    [1, 2, 2, 1, 8],
+                    [2, 2, 1, 5, 3],
+                    [2, 1, 4, 4, 4],
+                    [5, 7, 2, 5, 1]];
+
+max_flies_to_eat(tile_flies); // Expected result: 32
+
+
+// Count the total number of flies in the whole field
+// let tt_flies = 0;
+// for (let r = 0; r < array_length(tile_flies); r = r + 1){
+//     for (let c = 0; c < array_length(tile_flies[r]) ; c = c + 1){
+//         tt_flies = tt_flies + tile_flies[r][c];
+//     }
+// }
+
+// return tt_flies;
+
+
+// TASK 2
+
+let mem = [];
+
+function read(n, k) {
+    return mem[n] === undefined
+           ? undefined
+           : mem[n][k];
+}
+
+function write(n, k, value) {
+    if (mem[n] === undefined) {
+        mem[n] = [];
+    }
+    mem[n][k] = value;
+}
+
+function memo_max_flies_to_eat(tile_flies) {
+    mem = [];
+
+    // *** Your answer here. ***
+    const len = array_length(tile_flies);
+    function helper(r, c, array){
+        if (r >= array_length(array) || c >= array_length(array[r]) || 
+        r < 0 || c < 0){
+            return 0;
+        } else if (read(r, c) !== undefined) {
+            return read(r, c);
+        } else if  (r === (len - 1)) {
+            write(r, c, array[r][c]);
+            return array[r][c];
+        } else {
+            const curr_tile_flies = array[r][c];
+            const result = curr_tile_flies + math_max(
+                helper(r + 1, c -  1, array),
+                helper(r + 1, c, array),
+                helper(r + 1, c + 1, array)
+            );
+            write(r, c, result);
+            return result;
+        }
+        
+    }
+    
+    let max_no = 0;
+    for (let col = 0; col < array_length(tile_flies[0]); col = col + 1){
+        max_no = math_max(max_no, helper(0, col, tile_flies));
+    } 
+    
+    return max_no;
+    
+}
+
+// TEST:
+const tile_flies = [[3, 1, 7, 4, 2],
+                    [2, 1, 3, 1, 1],
+                    [1, 2, 2, 1, 8],
+                    [2, 2, 1, 5, 3],
+                    [2, 1, 4, 4, 4],
+                    [5, 7, 2, 5, 1]];
+
+memo_max_flies_to_eat(tile_flies); // Expected result: 32
